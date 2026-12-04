@@ -193,7 +193,7 @@ This design has a limit. The frontier moved from about 800 to about 2700 within 
 
 \section{What models can and cannot do}\label{sec:types}
 
-The tests so far use the shape of gains across difficulty and the timing of releases. This section adds two tests whose variation comes from neither. Both were written down before they were estimated (repository file \texttt{docs/causal\_design.md}); one extension, marked below, was added after seeing the first results.
+The tests so far use the shape of gains across difficulty and the timing of releases. This section adds three tests whose variation comes from neither. All three were written down before they were estimated (repository file \texttt{docs/causal\_design.md}); extensions added after seeing first results are marked.
 
 \subsection{Topics models solve well and badly}
 
@@ -228,6 +228,16 @@ For players under 1400 and new accounts the difference is near zero or negative 
 \end{figure}
 
 The first version of this test, written before the one above, used excess solves per attempt with month-by-rating-bin effects. In those units a uniform gain in skill raises solves more where the base rate is higher, and base rates differ by topic, so the level version mixes drift with topic. It gives \levHigh{} percentage points (s.e.\ \levHighSE) for players rated 1900 to 2099, \levLow{} (\levLowSE) for players under 1400, and \levStrong{} (\levStrongSE) for players rated 2100 and above.
+
+\subsection{Problems that models actually solved}
+
+Topic labels are a proxy. A direct measure is whether a model solved the problem itself. LiveCodeBench Pro publishes verdicts for each model on each problem of the Codeforces rounds it covers, \solvedAllN{} problems from December 2024 to November 2025 \citep{zheng2025lcbpro}. Before merging these verdicts with player outcomes, we fixed the rule: a problem is \emph{model-solved} if o4-mini or Gemini 2.5 Pro, the two models from the first half of 2025 that the benchmark ran on every problem, solved it.
+
+The verdicts first show why no test of this kind can separate help from drift for the lowest-rated players. Of the \solvedEasyN{} problems rated 1600 or below, the models solved \solvedEasySolved. Of the \solvedHardN{} rated above 2400 they solved \solvedHardSolved. Variation at a given difficulty exists only between about 1600 and 2400, where they solved \solvedMidSolved{} of \solvedMidN. Problems a player rated 1200 finds hard are almost all problems that models solve, so there are few problems of the same difficulty that models fail to serve as a comparison.
+
+With that caveat, we compare excess solves on model-solved and model-failed problems above the player, within 200-point yardstick difficulty bins and rating-bin-by-month effects. The \solvedYardN{} benchmark problems that have a yardstick come from \solvedRounds{} rounds. Players under 1400 solve \solvedLowTwo{} percentage points more of the model-solved problems (s.e.\ \solvedLowTwoSE), new accounts \solvedNewTwo{} (\solvedNewTwoSE), players rated 1400 to 1899 \solvedMidTwo{} (\solvedMidTwoSE), and players rated 2100 and above \solvedStrongTwo{} (\solvedStrongTwoSE). With 100-point bins the estimate for players under 1400 is \solvedLowOne{} (\solvedLowOneSE). But only \solvedLowNSolved{} model-solved problems lie above players under 1400, with a mean difficulty of \solvedLowMeanDSolved{} against \solvedLowMeanDFailed{} for the failed ones, and only \solvedLowNFailedIn{} failed problems fall in the same difficulty range. With 50-point bins, which compare only problems of nearly equal difficulty, the estimate is \solvedLowHalf{} (\solvedLowHalfSE). In rating points, using each problem's exact difficulty, the difference is \solvedLowImp{} (s.e.\ \solvedLowImpSE).
+
+The direction matches help, and the estimate is close to zero for strong players, but the comparison rests on a handful of problems whose difficulty barely overlaps. We read it as suggestive. A sharper version needs verdicts for many more problems between 1200 and 2000 that models fail, and in 2025 there were few such problems to find.
 
 \subsection{Model outages during rounds}
 
