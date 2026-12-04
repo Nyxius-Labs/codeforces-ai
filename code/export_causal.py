@@ -73,6 +73,25 @@ tab = ("\\begin{tabular}{llrrrrr}\n\\toprule\nRound & Outage & Minutes & \\multi
        " & & & This round & Control rounds & in differences & \\\\\n\\midrule\n" + "\n".join(er).replace("& -", "& $-$") + "\n\\bottomrule\n\\end{tabular}\n")
 (T / "tab_outage.tex").write_text(tab)
 
+# C. problems models actually solved (LiveCodeBench Pro verdicts)
+cov = pd.read_csv(OUT / "solved_coverage.csv").set_index("rband")
+low = cov.loc[["<=1200", "1201-1600"]]
+put("solvedEasySolved", low.solved.sum()); put("solvedEasyN", low.problems.sum())
+put("solvedHardSolved", cov.loc[">2400", "solved"]); put("solvedHardN", cov.loc[">2400", "problems"])
+put("solvedMidSolved", cov.loc[["1601-2000", "2001-2400"], "solved"].sum()); put("solvedMidN", cov.loc[["1601-2000", "2001-2400"], "problems"].sum())
+put("solvedAllN", cov.problems.sum())
+sr = pd.read_csv(OUT / "solved_results.csv").set_index("label")
+put("solvedRounds", sr.loc["lt2100", "rounds"]); put("solvedYardN", sr.loc["lt2100", "problems"])
+rb = pd.read_csv(OUT / "solved_robust.csv")
+def rbv(g, w): return rb[(rb.grp == g) & (rb.width == w)].iloc[0]
+for g, k in [("lt1400", "Low"), ("new", "New"), ("1400_1899", "Mid"), ("ge2100", "Strong")]:
+    for w, kw in [(200, "Two"), (100, "One"), (50, "Half")]:
+        q = rbv(g, w); put(f"solved{k}{kw}", 100 * q.beta, "{:.1f}"); put(f"solved{k}{kw}SE", 100 * q.se, "{:.1f}")
+ov = rb[rb.grp == "lt1400_overlap"].iloc[0]; put("solvedLowNSolved", ov.beta); put("solvedLowNFailedIn", ov.se)
+md = rb[rb.grp == "lt1400_mean_d"].iloc[0]; put("solvedLowMeanDSolved", md.beta); put("solvedLowMeanDFailed", md.se)
+si = pd.read_csv(OUT / "solved_implied.csv")
+q = si[(si.grp == "lt1400") & (si.band == "all")].iloc[0]; put("solvedLowImp", q["diff"]); put("solvedLowImpSE", q.se)
+
 (T / "numbers_causal.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in N.items()))
 print(len(N), "numbers")
 
