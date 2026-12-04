@@ -12,6 +12,7 @@
 \captionsetup{font=small,labelfont=bf}
 \onehalfspacing
 \input{numbers}
+\input{numbers_causal}
 
 \title{Reasoning Models and the Codeforces Rating}
 \author{Author line to be set}
@@ -21,7 +22,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent A Codeforces rating is a public measure of programming skill that schools and employers read. Since late 2024, public language models have been able to solve contest problems that most rated players cannot, although their use in rated rounds is banned. Using every rated round from 2021 to 2026 and a measure of problem difficulty built only from the solves of players rated 2100 and above, we find that solves of problems far above a player's rating that arrive faster than the median strong solver rose about \fastLowRatio-fold among players rated under 1400. The rise begins in the quarter when published model ratings passed 2700. Players rated 1900 to 2099 gain only on problems well above their level, a pattern that a drift in the rating scale cannot produce. The platform's own problem ratings, which are fitted from who solves each problem, fell about \driftLowChange{} points against the yardstick for problems below 2100, so they can no longer be used to measure difficulty. The rating still ranks players about as consistently as before, but what it ranks is now partly assisted performance.
+\noindent A Codeforces rating is a public measure of programming skill that schools and employers read. Since late 2024, public language models have been able to solve contest problems that most rated players cannot, although their use in rated rounds is banned. Using every rated round from 2021 to 2026 and a measure of problem difficulty built only from the solves of players rated 2100 and above, we find that solves of problems far above a player's rating that arrive faster than the median strong solver rose about \fastLowRatio-fold among players rated under 1400. The rise begins in the quarter when published model ratings passed 2700. Players rated 1900 to 2099 gain only on problems well above their level, and on those problems they gain \typeHighAboveDiff{} rating points more on the topics that 2025 models solve well than on topics they solve badly; neither pattern can come from a drift in the rating scale. The platform's own problem ratings, which are fitted from who solves each problem, fell about \driftLowChange{} points against the yardstick for problems below 2100, so they can no longer be used to measure difficulty. The rating still ranks players about as consistently as before, but what it ranks is now partly assisted performance.
 \end{abstract}
 
 \vspace{1em}
@@ -44,11 +45,15 @@ A rise in solves could also come from a change in the rating scale, which the Co
 
 The fourth result uses the timing of model releases. Each release moves the frontier of problems that models can solve, so problems of different difficulty come within reach at different dates. Problems inside the frontier show \betaPool{} percentage points more excess solves than problems of the same difficulty outside it (s.e.\ \sePool). A placebo that moves the frontier back three years gives \betaPlacebo{} (s.e.\ \sePlacebo).
 
+The fifth result uses variation that neither timing nor a drift of the scale can create: models are much better at some kinds of problems than others. A benchmark graded by olympiad medalists finds that 2025 models solve problems built on known techniques (data structures, dynamic programming, combinatorics) far better than problems that need an ad hoc observation (games, greedy and constructive problems, interactive problems), where the best model falls to about 1500 \citep{zheng2025lcbpro}. A drift of the scale would raise solves of both kinds equally. Players rated 1900 to 2099, on problems up to 400 points above them, gained \typeHighAboveFr{} rating points on the first kind and \typeHighAboveUn{} on the second, a difference of \typeHighAboveDiff{} (s.e.\ \typeHighAboveDiffSE); players rated 2100 and above show no such difference. For players under 1400 there is none either, which is what the benchmark predicts: nearly every problem above them is below 1500, where models solve both kinds.
+
+We also test whether players depend on one provider in the moment. In \outEvents{} rounds since January 2025, ChatGPT, Claude or DeepSeek had a major outage that began or ended during the round. Low-rated players' solves of problems above their level did not move out of the outage minutes (\outBeta{} percentage points, s.e.\ \outSE, on a base of \outBase\%). Players can switch to another model, so this rules out reliance on any single service rather than help as such.
+
 The last part asks whether the rating still sorts players. Here the change is small. Round-to-round persistence of rank among low-rated players is the same as before. The reason is that the rating adjusts: a player who keeps getting help rises and is then compared with players at the new level. The rating thus absorbs help into its level. What it loses is its meaning as a measure of unaided skill, not its ability to rank players by how they perform in rounds. One sign of this: after a large rating gain, low-rated players now gain less in the following rounds than they used to.
 
 \paragraph{Related work.} The closest paper is \citet{yao2026scaffold}, who follows Codeforces users' practice records from 2018 to 2025, builds a signature of AI-assisted practice, and links users to ICPC and IOI rosters. That paper studies how AI use in practice relates to skill formation; this paper studies rated rounds and what the rating measures. \citet{pan2026fair} interview contestants, setters and coaches and describe the rise of AI misuse in Codeforces logs. A computer science literature rates models on Codeforces problems \citep{quan2025codeelo, openai2025competitive, zheng2025lcbpro} and documents biases in those ratings \citep{elolies2026}; we use the published numbers only to date when models could solve problems of each difficulty. In economics, the paper relates to work on how generative AI changes measured output and its link to skill \citep{noy2023, brynjolfsson2025, dellacqua2023, peng2023}, to detecting cheating from response patterns \citep{jacob2003}, to cheating in online exams \citep{bilen2021}, and to the value of public skill signals in hiring \citep{spence1973, pallais2014}.
 
-The paper proceeds in the order above. Section~\ref{sec:setting} describes Codeforces and the models. Section~\ref{sec:model} sets out a simple model of what a rating measures when help is possible, and Section~\ref{sec:data} describes the data. Section~\ref{sec:yard} builds and checks the yardstick. Section~\ref{sec:marks} shows the behavioral mark. Section~\ref{sec:shift} separates drift in the rating scale from help on hard problems, and Section~\ref{sec:frontier} uses release timing. Section~\ref{sec:signal} asks whether the rating still sorts players. Section~\ref{sec:threats} takes up remaining concerns and Section~\ref{sec:conclusion} concludes.
+The paper proceeds in the order above. Section~\ref{sec:setting} describes Codeforces and the models. Section~\ref{sec:model} sets out a simple model of what a rating measures when help is possible, and Section~\ref{sec:data} describes the data. Section~\ref{sec:yard} builds and checks the yardstick. Section~\ref{sec:marks} shows the behavioral mark. Section~\ref{sec:shift} separates drift in the rating scale from help on hard problems, Section~\ref{sec:frontier} uses release timing, and Section~\ref{sec:types} uses the topics models solve well and model outages during rounds. Section~\ref{sec:signal} asks whether the rating still sorts players. Section~\ref{sec:threats} takes up remaining concerns and Section~\ref{sec:conclusion} concludes.
 
 \section{Setting}\label{sec:setting}
 
@@ -186,6 +191,65 @@ Appendix Figure~\ref{fig:es} shows the event study for players under 2100. Befor
 
 This design has a limit. The frontier moved from about 800 to about 2700 within seven months, so nearly every problem that players below 2100 attempt came inside in a short window, and the late event-time estimates come mostly from problems that crossed early. The design therefore supports the other results but leans on the same period of change.
 
+\section{What models can and cannot do}\label{sec:types}
+
+The tests so far use the shape of gains across difficulty and the timing of releases. This section adds two tests whose variation comes from neither. Both were written down before they were estimated (repository file \texttt{docs/causal\_design.md}); one extension, marked below, was added after seeing the first results.
+
+\subsection{Topics models solve well and badly}
+
+\paragraph{Design.} \citet{zheng2025lcbpro} grade 2025 models on recent Codeforces problems and group topics by what they demand. Models do best on knowledge-heavy and logic-heavy topics and worst on observation-heavy ones: o4-mini-high, rated about 2700 overall, falls to about 1500 on interactive problems, and most models fall below 1500 on games, greedy, constructive and ad hoc problems. We map their groups to Codeforces tags. A problem is \emph{model-friendly} if most of its classified tags are in the first group (data structures, trees, graphs, depth-first search, shortest paths, disjoint sets, implementation, two pointers, number theory, combinatorics, math, dynamic programming, strings, bitmasks) rather than the second (games, greedy, constructive algorithms, interactive). About two-thirds of attempts on problems above the player are on model-friendly problems.
+
+If ratings drifted, or players simply got better, solves would rise on both kinds of problems of the same difficulty. If players use models, they should rise more on model-friendly problems. Because the two kinds have different solve curves, we fit a separate 2021--2023 curve for each and, as in Section~\ref{sec:shift}, express the later change as the uniform rating shift that explains later solves under that curve. The test is the difference between the two shifts. Standard errors come from a bootstrap over rounds.
+
+\paragraph{Results.} Table~\ref{tab:types} gives the shifts. For players rated 1900 to 2099 on problems up to 400 points above them, the shift is \typeHighAboveFr{} points on model-friendly problems and \typeHighAboveUn{} on the others, a difference of \typeHighAboveDiff{} (s.e.\ \typeHighAboveDiffSE). On problems at or below their level the difference is \typeHighBelowDiff{} (\typeHighBelowDiffSE). Players rated 1400 to 1899 show a difference of \typeMidFarDiff{} (\typeMidFarDiffSE) on problems 400 or more points above them, though few such problems are solved. Players rated 2100 and above, the placebo group, show differences of \typeStrongAboveDiff{} (\typeStrongAboveDiffSE) and \typeStrongFarDiff{} (\typeStrongFarDiffSE).
+
+For players under 1400 and new accounts the difference is near zero or negative and imprecise. This is what the benchmark predicts rather than evidence against help: problems above a player rated 1200 are mostly below 1500, which models solve whatever the topic.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Rating-point gains by problem topic}
+\label{tab:types}
+\small
+\input{tab_types}
+\begin{tablenotes}\footnotesize
+\item Uniform rating shift that explains solves from 20 January 2025 to November 2026 under the 2021--2023 solve curve for each kind of problem, minus the same shift for January 2021 to August 2024. Model-friendly and model-weak topics follow \citet{zheng2025lcbpro}. Bootstrap standard errors over rounds (200 draws) in parentheses. Last column: solves in the later period.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{By problem difficulty (added after the first results).} The benchmark gives a sharper prediction. Below about 1500 models solve both kinds of problem; between about 2100 and 2600 they solve only the model-friendly kind. A gap should therefore appear only in the second band. Figure~\ref{fig:types} pools established players under 2100. Under 1600 the two kinds gained the same (difference \typeBandADiff, s.e.\ \typeBandADiffSE). At 2100 to 2599 the gain is \typeBandCFr{} points (s.e.\ \typeBandCFrSE) on model-friendly problems and \typeBandCUn{} (\typeBandCUnSE) on the others, a difference of \typeBandCDiff{} (\typeBandCDiffSE). Players rated 2100 and above show \typeBandStrongCDiff{} (\typeBandStrongCDiffSE) in the same band. The estimate for model-weak problems in this band rests on few solves, so we treat it as consistent with the main test rather than as a separate result.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/fig5_types.png}
+\caption{Uniform rating shift on problems above the player, established players under 2100, by problem difficulty and topic. Later period from 20 January 2025; earlier period January 2021 to August 2024; each kind of problem has its own 2021--2023 solve curve. Bars are 95\% bootstrap intervals over rounds.}
+\label{fig:types}
+\end{figure}
+
+The first version of this test, written before the one above, used excess solves per attempt with month-by-rating-bin effects. In those units a uniform gain in skill raises solves more where the base rate is higher, and base rates differ by topic, so the level version mixes drift with topic. It gives \levHigh{} percentage points (s.e.\ \levHighSE) for players rated 1900 to 2099, \levLow{} (\levLowSE) for players under 1400, and \levStrong{} (\levStrongSE) for players rated 2100 and above.
+
+\subsection{Model outages during rounds}
+
+\paragraph{Design.} If players paste problems into a chat model during a round, their solves should fall while that model is down. We take every major or critical incident on the status pages of OpenAI, Anthropic and DeepSeek that names the consumer chat service, lasted at most six hours, and began or ended during a rated round, leaving at least 15 minutes of the round on each side. This gives \outEvents{} rounds from January 2025 to November 2026 (Table~\ref{tab:outage}). Each is compared with rounds of the same type within 180 days that had no major incident, using the same minutes of the round. For each accepted solve, the outcome is whether it falls inside the outage minutes. We compare solves by players under 1900 of problems rated at least 200 points above them with all other solves, in the outage round and in its control rounds, with fixed effects for round, for solve type by event and for problem position by event, and standard errors clustered by round.
+
+\paragraph{Results.} The share of low-rated players' above-level solves that fall in the outage minutes changes by \outBeta{} percentage points (s.e.\ \outSE), on a base of \outBase\% in control rounds; the 95\% interval runs from \outLo{} to \outHi{} points. Dropping one event at a time gives estimates from \outDropMin{} to \outDropMax. Keeping only incidents whose title names ChatGPT, claude.ai or DeepSeek gives \outProdBeta{} (\outProdSE). The same test in \outPlEvents{} rounds from 2023 to August 2024, before models could solve such problems, gives \outPlBeta{} (\outPlSE).
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Model outages during rated rounds}
+\label{tab:outage}
+\scriptsize
+\input{tab_outage}
+\begin{tablenotes}\footnotesize
+\item Rounds from January 2025 with a qualifying incident and at least 100 above-level solves by players under 1900. Minutes from the start of the round. Difference in differences: low-rated above-level solves minus all other solves, this round minus control rounds, in percentage points.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The outage test rules out heavy reliance on any one service. It does not rule out model use: when one service fails the others usually still work, several strong models were free by 2025, and a player can switch in less than a minute. The estimate bounds how much solves depend on a single provider, not how much they depend on models.
+
 \section{Does the rating still sort players?}\label{sec:signal}
 
 A rating has value to employers if it predicts future performance. If help is used in some rounds and not others, performance should become less predictable from one round to the next. We measure performance by the player's rank percentile within the round, which does not depend on the rating scale, and regress next-round percentile on this-round percentile for pairs of consecutive Division 2 rounds within 60 days. To hold the pool fixed, we use established players who were active before 2024.
@@ -213,17 +277,19 @@ So the rating still ranks players by how they perform in rounds, about as consis
 
 \paragraph{Setters write different problems.} Setters may have tried to make problems harder to solve with models. The yardstick measures difficulty for strong humans, so a problem made harder for everyone is rated as harder. A problem made harder for models but not for humans would, if anything, reduce the measured gains.
 
+\paragraph{An incentive test we could not run.} Division 3, Division 4 and Educational rounds are rated only for players below 1600, 1400 and 2100. Players just above those lines may take part unrated, with no rating at stake, so comparing them with players just below would isolate help used to raise a rating. The public interface no longer returns unrated participants, so the comparison group cannot be observed.
+
 \paragraph{Removal of caught cheaters.} Codeforces removes some contestants from standings after review. Removed players are not in the data, so the estimates describe help that was not caught.
 
 \paragraph{Few rounds per quarter.} The yardstick exists only for combined rounds and for Division 2 problems shared with a Division 1 round, about three to eight rounds a quarter with many low-rated players. Raw solve rates in narrow difficulty bands are therefore noisy from quarter to quarter (Appendix Figure~\ref{fig:oe}), which is why the analysis pools over periods and bootstraps over rounds.
 
 \section{Conclusion}\label{sec:conclusion}
 
-Public reasoning models can now solve most problems in a typical Codeforces round, and their use in rated rounds is banned but not observable. This paper finds two signs that they are used. Solves of hard problems faster than strong players rose about \fastLowRatio-fold for low-rated players, starting when published model ratings passed 2700. Players near 2000 gain on problems well above them but not on problems at their level, which a drift in the rating scale cannot produce. Along the way, the platform's problem ratings fell about \driftLowChange{} points against a yardstick built from strong players, so studies of this question cannot rely on them.
+Public reasoning models can now solve most problems in a typical Codeforces round, and their use in rated rounds is banned but not observable. This paper finds two signs that they are used. Solves of hard problems faster than strong players rose about \fastLowRatio-fold for low-rated players, starting when published model ratings passed 2700. Players near 2000 gain on problems well above them but not on problems at their level, and more on the topics models solve well than on those they solve badly; a drift in the rating scale can produce neither pattern. Along the way, the platform's problem ratings fell about \driftLowChange{} points against a yardstick built from strong players, so studies of this question cannot rely on them.
 
 The rating has not stopped ranking players. It now ranks a mix of assisted and unaided performance, and it absorbs help into its level. For employers and schools that read the rating as a measure of what a person can do alone, its value has fallen most at the bottom of the scale, where help adds the most. Proctored settings, such as the ICPC and olympiads studied by \citet{yao2026scaffold}, remain the way to observe unaided skill.
 
-The analysis has limits. The changes all happen within one period, from late 2024 to 2025, so the paper relies on the shape of the gains and on solve times rather than on timing alone. Published model ratings are not live contest performance. The yardstick covers combined rounds and Division 2 problems shared with Division 1, not Division 3, Division 4 or Educational rounds. Linking ratings to outcomes outside the platform, such as proctored contests or hiring, would measure the loss in signal value directly.
+The analysis has limits. The changes all happen within one period, from late 2024 to 2025, so the paper relies on the shape of the gains across difficulty and topic and on solve times rather than on timing alone. Outages of single services do not move solves, so we cannot show reliance on a particular model. Published model ratings are not live contest performance. The yardstick covers combined rounds and Division 2 problems shared with Division 1, not Division 3, Division 4 or Educational rounds. Linking ratings to outcomes outside the platform, such as proctored contests or hiring, would measure the loss in signal value directly.
 
 \bibliography{refs}
 
