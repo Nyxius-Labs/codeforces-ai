@@ -1,0 +1,12 @@
+model,provider,release_date,access,cf_rating,rating_setting,source_type,source_url,note
+GPT-4o,OpenAI,2024-05-13,free,808,no tools,self-reported,https://openai.com/index/learning-to-reason-with-llms/,baseline chat model; rating from the o1 post
+o1-preview,OpenAI,2024-09-12,paid,1258,no tools,self-reported,https://openai.com/index/learning-to-reason-with-llms/,ChatGPT Plus
+o1-mini,OpenAI,2024-09-12,paid,1650,no tools,self-reported,https://openai.com/index/openai-o1-mini-advancing-cost-efficient-reasoning/,third-party CodeElo gives 1578 (arXiv 2501.01257)
+o1,OpenAI,2024-12-05,paid,1673,no tools,self-reported,https://openai.com/index/learning-to-reason-with-llms/,a later figure of 1891 circulates; not used
+DeepSeek-R1,DeepSeek,2025-01-20,free,2029,no tools,self-reported,https://arxiv.org/abs/2501.12948,free chat app and open weights
+o3-mini (high),OpenAI,2025-01-31,free (medium effort),2130,no tools,secondhand,https://codeforces.com/blog/entry/139045,free tier uses medium effort; figure not checked against OpenAI's page
+o3,OpenAI,2025-04-16,paid,2706,terminal tool,self-reported,https://openai.com/index/introducing-o3-and-o4-mini/,
+o4-mini,OpenAI,2025-04-16,paid,2719,terminal tool,self-reported,https://openai.com/index/introducing-o3-and-o4-mini/,third-party pass@10 without tools about 2334
+gpt-oss-120b,OpenAI,2025-08-05,free,2463,no tools,self-reported,https://arxiv.org/abs/2508.10925,open weights; 2622 with tools
+Gemini 3 Pro,Google,2025-11-18,free (limited),2708,unclear,third-party,https://arxiv.org/abs/2512.02556,as listed in the DeepSeek-V3.2 report chart; mapping read from chart text
+DeepSeek-V3.2 (thinking),DeepSeek,2025-12-01,free,2386,unclear,self-reported,https://arxiv.org/abs/2512.02556,Speciale variant listed at 2701

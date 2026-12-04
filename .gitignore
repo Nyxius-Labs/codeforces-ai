@@ -1,0 +1,6 @@
+data/contests/
+data/derived/players.csv.gz
+output/tex/
+output/*.log
+__pycache__/
+*.pyc
