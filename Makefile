@@ -22,3 +22,10 @@ results:
 	$(PY) code/behavior.py
 	$(PY) code/figures.py
 	$(PY) code/export_numbers.py
+	$(PY) code/causal_tags.py
+	$(PY) code/causal_tags_implied.py
+	$(PY) code/causal_outage.py
+	$(PY) code/causal_solved.py
+	$(PY) code/benchmark_elo.py
+	$(PY) code/export_causal.py
+	$(PY) code/blog_svg.py

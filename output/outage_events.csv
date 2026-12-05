@@ -1,0 +1,19 @@
+cid,name,date,dtyp,t0,dur,w0,w1,provider,impact,title,period
+1799,Codeforces Round 854 by cybercats (Div. 1 + Div. 2),2023-02-27,Comb,1677508500,10800,1552,10800,openai,critical,ChatGPT outage,placebo
+1967,Codeforces Round 942 (Div. 1),2024-04-30,Div1,1714487700,9000,2296,3529,anthropic,major,Opus Partial Outage,placebo
+1972,Codeforces Round 942 (Div. 2),2024-04-30,Div2,1714487700,9000,2296,3529,anthropic,major,Opus Partial Outage,placebo
+2004,Educational Codeforces Round 169 (Rated for Div. 2),2024-08-15,Div2,1723732500,7200,6214,7200,anthropic,major,Elevated errors for some 3.5 Sonnet users,placebo
+2062,"Ethflow Round 1 (Codeforces Round 1001, Div. 1 + Div. 2)",2025-01-26,Comb,1737902100,9000,1451,3856,deepseek,critical,【已恢复】DeepSeek 网页/API不可用（[Resolved]DeepSeek Web/API Service Not Available）,ai
+2077,Codeforces Round 1008 (Div. 1),2025-03-10,Div1,1741617900,9000,5272,6787,deepseek,critical,【已恢复】DeepSeek R1 网页/API不可用（[Resolved] DeepSeek R1 Web/API Service Not Available）,ai
+2078,Codeforces Round 1008 (Div. 2),2025-03-10,Div2,1741617900,9000,5272,6787,deepseek,critical,【已恢复】DeepSeek R1 网页/API不可用（[Resolved] DeepSeek R1 Web/API Service Not Available）,ai
+2091,Codeforces Round 1013 (Div. 3),2025-03-25,Div3,1742913300,8100,0,4010,anthropic,major,Elevated errors on Claude.ai and Console,ai
+2135,Codeforces Round 1046 (Div. 1),2025-08-28,Div1,1756391700,10800,6354,8924,anthropic,major,Conversations stalling after Claude.ai messages,ai
+2136,Codeforces Round 1046 (Div. 2),2025-08-28,Div2,1756391700,10800,6354,8924,anthropic,major,Conversations stalling after Claude.ai messages,ai
+2161,Pinely Round 5 (Div. 1 + Div. 2),2025-10-30,Comb,1761842100,10800,9183,10800,openai,major,Increased errors on ChatGPT conversations for free users,ai
+2167,Codeforces Round 1062 (Div. 4),2025-10-28,Div4,1761662100,8100,6078,8100,anthropic,major,Elevated errors for requests to Claude 4.5 Haiku,ai
+2201,Codeforces Round 1082 (Div. 1),2026-02-23,Div1,1771857300,9000,0,5096,anthropic,major,Elevated errors on Claude Haiku 4.5,ai
+2202,Codeforces Round 1082 (Div. 2),2026-02-23,Div2,1771857300,9000,0,5096,anthropic,major,Elevated errors on Claude Haiku 4.5,ai
+2210,Codeforces Round 1089 (Div. 2),2026-03-29,Div2,1774794900,8100,0,2897,deepseek,critical,【已恢复】DeepSeek 网页/APP 服务异常（[Resolved]DeepSeek Web/APP Service Abnormal）,ai
+2217,Codeforces Round 1091 (Div. 2) and CodeCraft 26,2026-04-07,Div2,1775572500,8100,0,5056,anthropic,critical,Elevated errors on Claude.ai,ai
+2219,Codeforces Round 1093 (Div. 1),2026-04-13,Div1,1776090900,7200,3943,7200,anthropic,critical,Claude.ai down,ai
+2220,Codeforces Round 1093 (Div. 2),2026-04-13,Div2,1776090900,7200,3943,7200,anthropic,critical,Claude.ai down,ai
